@@ -481,19 +481,19 @@ const Home = () => {
             <div>
               <h5 className="font-semibold text-lg mb-4">Shop</h5>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Jewelry</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Homewares</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Stationery</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">All Products</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/jewellery" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Jewelry</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/homewares-1" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Homewares</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/beaded-pens" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Stationery</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/all" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">All Products</a></li>
               </ul>
             </div>
             <div>
               <h5 className="font-semibold text-lg mb-4">Company</h5>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-amber-400 transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Shipping Info</a></li>
-                <li><a href="#" className="hover:text-amber-400 transition-colors">Returns</a></li>
+                <li><a href="#about" className="hover:text-amber-400 transition-colors">About Us</a></li>
+                <li><a href="#contact" className="hover:text-amber-400 transition-colors">Contact</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Shipping Info</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/pages/refund-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Returns</a></li>
               </ul>
             </div>
             <div>
