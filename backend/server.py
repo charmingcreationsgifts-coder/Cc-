@@ -98,6 +98,58 @@ async def get_status_checks():
     
     return status_checks
 
+# Newsletter Routes
+@api_router.post("/newsletter/subscribe")
+async def subscribe_newsletter(data: NewsletterSubscribe):
+    try:
+        # Check if email already exists
+        existing = await db.newsletter_subscribers.find_one({"email": data.email})
+        if existing:
+            raise HTTPException(status_code=400, detail="This email is already subscribed.")
+        
+        # Create new subscriber
+        subscriber = NewsletterSubscriber(email=data.email)
+        doc = subscriber.model_dump()
+        doc['subscribed_at'] = doc['subscribed_at'].isoformat()
+        await db.newsletter_subscribers.insert_one(doc)
+        
+        return {"success": True, "message": "Thank you for subscribing!"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Newsletter subscription error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to process subscription")
+
+@api_router.get("/newsletter/subscribers")
+async def get_subscribers():
+    subscribers = await db.newsletter_subscribers.find({"status": "active"}, {"_id": 0}).to_list(1000)
+    return {"count": len(subscribers), "subscribers": subscribers}
+
+# Contact Form Routes
+@api_router.post("/contact")
+async def submit_contact_form(data: ContactForm):
+    try:
+        # Create contact inquiry
+        inquiry = ContactInquiry(
+            name=data.name,
+            email=data.email,
+            subject=data.subject,
+            message=data.message
+        )
+        doc = inquiry.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        await db.contact_inquiries.insert_one(doc)
+        
+        return {"success": True, "message": "Thank you for contacting us! We'll get back to you soon."}
+    except Exception as e:
+        logger.error(f"Contact form submission error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to submit contact form")
+
+@api_router.get("/contact/inquiries")
+async def get_inquiries():
+    inquiries = await db.contact_inquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
+    return {"count": len(inquiries), "inquiries": inquiries}
+
 # Include the router in the main app
 app.include_router(api_router)
 
