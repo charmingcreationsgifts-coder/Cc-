@@ -118,7 +118,11 @@ const Home = () => {
               Discover unique jewelry, homewares & stationery inspired by nature
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-6 text-lg">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-6 text-lg"
+                onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
+              >
                 Explore Collection
                 <ChevronRight className="w-5 h-5 ml-2" />
               </Button>
