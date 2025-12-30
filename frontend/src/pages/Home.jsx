@@ -149,7 +149,11 @@ const Home = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {productTypes.map((type) => (
-              <Card key={type.id} className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-amber-300 overflow-hidden">
+              <Card 
+                key={type.id} 
+                className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-amber-300 overflow-hidden"
+                onClick={() => window.open(type.link, '_blank')}
+              >
                 <CardContent className="p-0">
                   <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-50 to-teal-50">
                     <img 
