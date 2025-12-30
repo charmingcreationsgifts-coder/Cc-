@@ -1,0 +1,344 @@
+import React, { useState } from 'react';
+import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight } from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Badge } from '../components/ui/badge';
+import { categories, productTypes, featuredProducts, testimonials } from '../data/mock';
+
+const Home = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (email) {
+      setSubscribed(true);
+      setTimeout(() => {
+        setEmail('');
+        setSubscribed(false);
+      }, 3000);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-teal-50">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-amber-200 shadow-sm">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Sparkles className="w-8 h-8 text-amber-600" />
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-600 to-teal-600 bg-clip-text text-transparent">
+                Charming Creations
+              </h1>
+            </div>
+            <nav className="hidden md:flex items-center space-x-8">
+              <a href="#shop" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Shop</a>
+              <a href="#about" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">About</a>
+              <a href="#featured" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Featured</a>
+              <a href="#contact" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Contact</a>
+              <Button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md">
+                <ShoppingBag className="w-4 h-4 mr-2" />
+                Shop Now
+              </Button>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-amber-100/50 via-transparent to-teal-100/50"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <Badge className="mb-6 bg-amber-100 text-amber-800 hover:bg-amber-200 px-4 py-2 text-sm font-semibold">
+              <Sparkles className="w-4 h-4 mr-2" />
+              Handcrafted with Love
+            </Badge>
+            <h2 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-amber-700 via-coral-500 to-teal-600 bg-clip-text text-transparent leading-tight">
+              Handcrafted Resin Art
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
+              Discover unique jewelry, homewares & stationery inspired by nature
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button size="lg" className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-6 text-lg">
+                Explore Collection
+                <ChevronRight className="w-5 h-5 ml-2" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-6 text-lg">
+                <Heart className="w-5 h-5 mr-2" />
+                View Favorites
+              </Button>
+            </div>
+          </div>
+        </div>
+        {/* Decorative elements */}
+        <div className="absolute top-20 left-10 w-20 h-20 bg-amber-200 rounded-full opacity-20 blur-xl"></div>
+        <div className="absolute bottom-20 right-10 w-32 h-32 bg-teal-200 rounded-full opacity-20 blur-xl"></div>
+      </section>
+
+      {/* Product Types Grid */}
+      <section className="py-16 bg-white" id="shop">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">Gifts They'll Love</h3>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Explore our collection of handcrafted resin art pieces, each designed with passion and creativity
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {productTypes.map((type) => (
+              <Card key={type.id} className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-amber-300 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-50 to-teal-50">
+                    <img 
+                      src={type.image} 
+                      alt={type.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4 text-center">
+                    <h4 className="font-semibold text-gray-900 group-hover:text-amber-600 transition-colors">{type.name}</h4>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Main Categories */}
+      <section className="py-20 bg-gradient-to-b from-white to-amber-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">Shop by Category</h3>
+            <p className="text-lg text-gray-600">Curated collections for every style</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {categories.map((category) => (
+              <Card key={category.id} className="group cursor-pointer hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden bg-white">
+                <CardContent className="p-0">
+                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-100 to-teal-100">
+                    <img 
+                      src={category.image} 
+                      alt={category.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h4 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">{category.name}</h4>
+                    <p className="text-gray-600 mb-4 leading-relaxed">{category.description}</p>
+                    <Button variant="ghost" className="text-teal-600 hover:text-teal-700 hover:bg-teal-50 p-0 h-auto font-semibold">
+                      Shop Now <ChevronRight className="w-4 h-4 ml-1" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-20 bg-white" id="featured">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge className="mb-4 bg-coral-100 text-coral-800 px-4 py-2 text-sm font-semibold">
+              <Star className="w-4 h-4 mr-2" />
+              Best Sellers
+            </Badge>
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">Featured Earrings</h3>
+            <p className="text-lg text-gray-600">Jewelry that completes the outfit</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <Card key={product.id} className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-teal-300 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-white to-teal-50">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 p-4"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">{product.name}</h4>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl font-bold text-amber-600">${product.price.toFixed(2)}</span>
+                      {!product.inStock && (
+                        <Badge variant="secondary" className="bg-gray-100 text-gray-600">Sold Out</Badge>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Button size="lg" className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg px-8">
+              View All Products
+              <ChevronRight className="w-5 h-5 ml-2" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 bg-gradient-to-b from-amber-50 to-white" id="about">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div>
+                <Badge className="mb-4 bg-teal-100 text-teal-800 px-4 py-2 text-sm font-semibold">
+                  <Heart className="w-4 h-4 mr-2" />
+                  Our Story
+                </Badge>
+                <h3 className="text-4xl font-bold text-gray-900 mb-6">Passion & Dedication</h3>
+                <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                  Charming Creations is passionate and dedicated to creating exceptional resin art pieces that inspire and captivate.
+                </p>
+                <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                  Each artwork is meticulously handcrafted, drawing inspiration from nature and evoking emotions. Our pieces blend beauty with functionality, making them perfect for everyday wear or special occasions.
+                </p>
+                <Button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md">
+                  Learn More About Us
+                </Button>
+              </div>
+              <div className="relative">
+                <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                  <img 
+                    src="https://cdn.shopify.com/s/files/1/0746/9442/6899/files/IMG_8471.jpg?v=1767001687" 
+                    alt="Charming Creations Art"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-amber-400 to-teal-400 rounded-full opacity-20 blur-2xl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">What Our Customers Say</h3>
+            <p className="text-lg text-gray-600">Don't just take our word for it</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.id} className="border-2 border-amber-100 hover:border-amber-300 transition-all hover:shadow-lg">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 text-amber-500 fill-amber-500" />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-4 leading-relaxed italic">"{testimonial.text}"</p>
+                  <div className="flex items-center">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-teal-400 flex items-center justify-center text-white font-semibold mr-3">
+                      {testimonial.avatar}
+                    </div>
+                    <span className="font-semibold text-gray-900">{testimonial.name}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="py-20 bg-gradient-to-br from-amber-100 via-coral-50 to-teal-100" id="contact">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <Mail className="w-16 h-16 mx-auto mb-6 text-amber-600" />
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">Join Our Community</h3>
+            <p className="text-xl text-gray-700 mb-8">
+              Get 10% off your first order + exclusive updates on new collections
+            </p>
+            {!subscribed ? (
+              <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <Input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 px-6 py-6 text-lg border-2 border-amber-300 focus:border-amber-500 rounded-lg"
+                  required
+                />
+                <Button type="submit" size="lg" className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg px-8 py-6 text-lg whitespace-nowrap">
+                  Subscribe Now
+                </Button>
+              </form>
+            ) : (
+              <div className="bg-white rounded-lg p-6 shadow-lg max-w-md mx-auto">
+                <div className="flex items-center justify-center text-teal-600 text-lg font-semibold">
+                  <Heart className="w-6 h-6 mr-2 fill-teal-600" />
+                  Thank you for subscribing!
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <Sparkles className="w-6 h-6 text-amber-400" />
+                <h4 className="text-xl font-bold">Charming Creations</h4>
+              </div>
+              <p className="text-gray-400 leading-relaxed">
+                Handcrafted resin art that inspires and captivates, drawing inspiration from nature.
+              </p>
+            </div>
+            <div>
+              <h5 className="font-semibold text-lg mb-4">Shop</h5>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Jewelry</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Homewares</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Stationery</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">All Products</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-semibold text-lg mb-4">Company</h5>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-amber-400 transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Contact</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Shipping Info</a></li>
+                <li><a href="#" className="hover:text-amber-400 transition-colors">Returns</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-semibold text-lg mb-4">Follow Us</h5>
+              <div className="flex space-x-4">
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-500 transition-colors">
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-500 transition-colors">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-500 transition-colors">
+                  <Twitter className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 Charming Creations. All rights reserved. Handcrafted with love.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Home;
