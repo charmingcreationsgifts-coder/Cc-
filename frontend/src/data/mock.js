@@ -4,21 +4,21 @@ export const categories = [
     name: 'Jewelry',
     description: 'Stunning resin earrings, necklaces, and rings crafted with vibrant colors and unique designs',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_114606.PNG?v=1767002347',
-    link: '/collections/jewelry'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/jewellery'
   },
   {
     id: 2,
     name: 'Homewares',
     description: 'Decorative bowls, coasters, and functional pieces that bring artistic flair to any room',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_115730.PNG?v=1767002365',
-    link: '/collections/homewares'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/homewares-1'
   },
   {
     id: 3,
     name: 'Stationery',
     description: 'Unique desk accessories, pen holders, and organizers that blend beauty with everyday functionality',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/8f1dd270-25d9-4237-84c2-ab2742851f0e_360x.png?v=1762516069',
-    link: '/collections/stationery'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/beaded-pens'
   }
 ];
 
@@ -27,37 +27,37 @@ export const productTypes = [
     id: 1,
     name: 'Keycharms',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_120018_360x.png?v=1767002313',
-    link: '/collections/keycharms'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/key-charms'
   },
   {
     id: 2,
     name: 'Earrings',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_112337_4_360x.png?v=1767002361',
-    link: '/collections/earrings'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/earrings'
   },
   {
     id: 3,
     name: 'Pendants',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_114507_360x.png?v=1767002371',
-    link: '/collections/pendants'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/pendants'
   },
   {
     id: 4,
     name: 'Bracelets',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_115538_360x.png?v=1767002321',
-    link: '/collections/bracelets'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/bracelets'
   },
   {
     id: 5,
     name: 'Lapel Pins',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/Photoroom_20251229_115038_360x.png?v=1767002373',
-    link: '/collections/lapel-pins'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/brooch-1'
   },
   {
     id: 6,
     name: 'Hair Clips',
     image: 'https://cdn.shopify.com/s/files/1/0746/9442/6899/files/20251210-155824_360x.jpg?v=1765356387',
-    link: '/collections/hair-clips'
+    link: 'https://charmingcreationsgifts.myshopify.com/collections/hair-clips'
   }
 ];
 
