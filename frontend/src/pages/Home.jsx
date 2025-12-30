@@ -1,23 +1,75 @@
 import React, { useState } from 'react';
-import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight } from 'lucide-react';
+import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight, Send, MessageCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
 import { Badge } from '../components/ui/badge';
 import { categories, productTypes, featuredProducts, testimonials } from '../data/mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Home = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
+  
+  const [contactForm, setContactForm] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactError, setContactError] = useState('');
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    if (email) {
+    setSubscribing(true);
+    setSubscribeError('');
+    
+    try {
+      const response = await axios.post(`${API}/newsletter/subscribe`, { email });
       setSubscribed(true);
+      setEmail('');
       setTimeout(() => {
-        setEmail('');
         setSubscribed(false);
-      }, 3000);
+      }, 5000);
+    } catch (error) {
+      if (error.response?.data?.detail) {
+        setSubscribeError(error.response.data.detail);
+      } else {
+        setSubscribeError('Failed to subscribe. Please try again.');
+      }
+    } finally {
+      setSubscribing(false);
+    }
+  };
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setContactSubmitting(true);
+    setContactError('');
+    
+    try {
+      const response = await axios.post(`${API}/contact`, contactForm);
+      setContactSubmitted(true);
+      setContactForm({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => {
+        setContactSubmitted(false);
+      }, 5000);
+    } catch (error) {
+      if (error.response?.data?.detail) {
+        setContactError(error.response.data.detail);
+      } else {
+        setContactError('Failed to send message. Please try again.');
+      }
+    } finally {
+      setContactSubmitting(false);
     }
   };
 
