@@ -483,7 +483,7 @@ const Home = () => {
               <ul className="space-y-2 text-gray-400">
                 <li><a href="https://charmingcreationsgifts.myshopify.com/collections/jewellery" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Jewelry</a></li>
                 <li><a href="https://charmingcreationsgifts.myshopify.com/collections/homewares-1" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Homewares</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/beaded-pens" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Stationery</a></li>
+                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/beaded-pens" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Beaded Pens</a></li>
                 <li><a href="https://charmingcreationsgifts.myshopify.com/collections/all" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">All Products</a></li>
               </ul>
             </div>
