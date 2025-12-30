@@ -10,7 +10,7 @@ export const categories = [
     id: 2,
     name: 'Homewares',
     description: 'Decorative bowls, coasters, and functional pieces that bring artistic flair to any room',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/IMG_7092.jpg?v=1762508759&width=800',
+    image: 'https://charmingcreationsgifts.com/cdn/shop/files/140bb738-3334-4d77-b4a8-de1e95952b19.jpg?v=1762585451&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/homewares-1'
   },
   {
