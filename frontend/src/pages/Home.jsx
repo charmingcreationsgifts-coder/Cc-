@@ -322,8 +322,105 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Contact Form Section */}
+      <section className="py-20 bg-white" id="contact">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <MessageCircle className="w-16 h-16 mx-auto mb-6 text-teal-600" />
+              <h3 className="text-4xl font-bold text-gray-900 mb-4">Get in Touch</h3>
+              <p className="text-xl text-gray-700">
+                Have a question or custom order request? We'd love to hear from you!
+              </p>
+            </div>
+            
+            {!contactSubmitted ? (
+              <Card className="border-2 border-teal-200">
+                <CardContent className="p-8">
+                  <form onSubmit={handleContactSubmit} className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Name</label>
+                        <Input 
+                          type="text"
+                          placeholder="Your name"
+                          value={contactForm.name}
+                          onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
+                          className="border-2 border-gray-300 focus:border-teal-500"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                        <Input 
+                          type="email"
+                          placeholder="your@email.com"
+                          value={contactForm.email}
+                          onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
+                          className="border-2 border-gray-300 focus:border-teal-500"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
+                      <Input 
+                        type="text"
+                        placeholder="What is this about?"
+                        value={contactForm.subject}
+                        onChange={(e) => setContactForm({...contactForm, subject: e.target.value})}
+                        className="border-2 border-gray-300 focus:border-teal-500"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                      <Textarea 
+                        placeholder="Tell us more..."
+                        value={contactForm.message}
+                        onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
+                        className="border-2 border-gray-300 focus:border-teal-500 min-h-[150px]"
+                        required
+                      />
+                    </div>
+                    {contactError && (
+                      <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm">
+                        {contactError}
+                      </div>
+                    )}
+                    <Button 
+                      type="submit" 
+                      size="lg" 
+                      className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg"
+                      disabled={contactSubmitting}
+                    >
+                      {contactSubmitting ? 'Sending...' : (
+                        <>
+                          <Send className="w-5 h-5 mr-2" />
+                          Send Message
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="border-2 border-teal-300 bg-teal-50">
+                <CardContent className="p-8 text-center">
+                  <div className="flex items-center justify-center text-teal-600 text-xl font-semibold mb-2">
+                    <Heart className="w-6 h-6 mr-2 fill-teal-600" />
+                    Thank you for reaching out!
+                  </div>
+                  <p className="text-gray-700">We'll get back to you as soon as possible.</p>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Newsletter Section */}
-      <section className="py-20 bg-gradient-to-br from-amber-100 via-coral-50 to-teal-100" id="contact">
+      <section className="py-20 bg-gradient-to-br from-amber-100 via-coral-50 to-teal-100">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <Mail className="w-16 h-16 mx-auto mb-6 text-amber-600" />
@@ -340,9 +437,15 @@ const Home = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   className="flex-1 px-6 py-6 text-lg border-2 border-amber-300 focus:border-amber-500 rounded-lg"
                   required
+                  disabled={subscribing}
                 />
-                <Button type="submit" size="lg" className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg px-8 py-6 text-lg whitespace-nowrap">
-                  Subscribe Now
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg px-8 py-6 text-lg whitespace-nowrap"
+                  disabled={subscribing}
+                >
+                  {subscribing ? 'Subscribing...' : 'Subscribe Now'}
                 </Button>
               </form>
             ) : (
@@ -351,6 +454,11 @@ const Home = () => {
                   <Heart className="w-6 h-6 mr-2 fill-teal-600" />
                   Thank you for subscribing!
                 </div>
+              </div>
+            )}
+            {subscribeError && !subscribed && (
+              <div className="mt-4 bg-red-50 text-red-600 p-4 rounded-lg max-w-md mx-auto">
+                {subscribeError}
               </div>
             )}
           </div>
