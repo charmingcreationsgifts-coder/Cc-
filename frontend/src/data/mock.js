@@ -67,56 +67,56 @@ export const featuredProducts = [
     name: 'Pink & Gold Water Drop Earrings',
     price: 15.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240526-145800.png?v=1716699611&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 2,
     name: 'Butterfly Dangling Earrings',
     price: 15.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240502-113435.png?v=1714614014&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 3,
     name: 'Fairy Dangling Earrings',
     price: 25.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240501-145609.png?v=1714540148&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 4,
     name: 'Blue Starfish Earrings',
     price: 15.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/140bb738-3334-4d77-b4a8-de1e95952b19.jpg?v=1762585451&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 5,
     name: 'Gold Mermaid Scale Earrings',
     price: 15.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/IMG_7091.png?v=1762508670&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 6,
     name: 'Color Changing Earrings',
     price: 17.90,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/IMG_7092.jpg?v=1762508759&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 7,
     name: 'Seashell Earrings',
     price: 15.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/20250919-145710.png?v=1758260238&width=533',
-    inStock: false
+    inStock: true
   },
   {
     id: 8,
     name: 'Turquoise Purple Earrings',
     price: 20.00,
     image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240611-171550.png?v=1718090349&width=533',
-    inStock: false
+    inStock: true
   }
 ];
 
