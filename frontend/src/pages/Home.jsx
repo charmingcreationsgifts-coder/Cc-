@@ -179,7 +179,7 @@ const Home = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Package className="w-5 h-5 text-teal-600" />
-                <span>Free Shipping Worldwide</span>
+                <span>Free Shipping Australia</span>
               </div>
             </div>
           </div>
