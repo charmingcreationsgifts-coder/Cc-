@@ -481,7 +481,6 @@ const Home = () => {
               Explore All Unique Pieces
               <ChevronRight className="w-5 h-5 ml-2" />
             </a>
-            </Button>
           </div>
         </div>
       </section>
