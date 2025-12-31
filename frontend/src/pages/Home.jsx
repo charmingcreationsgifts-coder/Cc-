@@ -480,9 +480,10 @@ const Home = () => {
           <div className="max-w-2xl mx-auto text-center">
             <Mail className="w-16 h-16 mx-auto mb-6 text-amber-600" />
             <h3 className="text-4xl font-bold text-gray-900 mb-4">Join Our Community</h3>
-            <p className="text-xl text-gray-700 mb-8">
-              Get 10% off your first order + exclusive updates on new collections
+            <p className="text-xl text-gray-700 mb-2">
+              Get 10% OFF NOW + exclusive updates on new collections
             </p>
+            <p className="text-sm text-gray-600 mb-8">Limited time offer for new subscribers!</p>
             {!subscribed ? (
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <Input 
@@ -500,7 +501,7 @@ const Home = () => {
                   className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg px-8 py-6 text-lg whitespace-nowrap"
                   disabled={subscribing}
                 >
-                  {subscribing ? 'Subscribing...' : 'Subscribe Now'}
+                  {subscribing ? 'Subscribing...' : 'Get My 10% Off'}
                 </Button>
               </form>
             ) : (
@@ -523,6 +524,50 @@ const Home = () => {
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-4">
+          {/* Trust Badges - #4 */}
+          <div className="mb-12 pb-8 border-b border-gray-800">
+            <div className="grid md:grid-cols-4 gap-8 text-center">
+              <div className="flex flex-col items-center">
+                <Shield className="w-12 h-12 text-teal-400 mb-3" />
+                <h5 className="font-semibold mb-2">Secure Payment</h5>
+                <p className="text-sm text-gray-400">SSL Encrypted Checkout</p>
+              </div>
+              <div className="flex flex-col items-center">
+                <Package className="w-12 h-12 text-teal-400 mb-3" />
+                <h5 className="font-semibold mb-2">Free Shipping</h5>
+                <p className="text-sm text-gray-400">Orders Over $50 AUD</p>
+              </div>
+              <div className="flex flex-col items-center">
+                <Heart className="w-12 h-12 text-teal-400 mb-3" />
+                <h5 className="font-semibold mb-2">30-Day Returns</h5>
+                <p className="text-sm text-gray-400">Money-Back Guarantee</p>
+              </div>
+              <div className="flex flex-col items-center">
+                <Sparkles className="w-12 h-12 text-teal-400 mb-3" />
+                <h5 className="font-semibold mb-2">Handcrafted Quality</h5>
+                <p className="text-sm text-gray-400">Unique & Individual</p>
+              </div>
+            </div>
+            
+            {/* Payment Icons */}
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <span className="text-sm text-gray-400">We Accept:</span>
+              <div className="flex items-center gap-3">
+                <CreditCard className="w-10 h-6 text-gray-400" />
+                <div className="bg-white rounded px-3 py-1">
+                  <span className="text-blue-600 font-bold text-sm">VISA</span>
+                </div>
+                <div className="bg-white rounded px-3 py-1">
+                  <span className="text-orange-600 font-bold text-sm">MC</span>
+                </div>
+                <div className="bg-white rounded px-3 py-1">
+                  <span className="text-blue-800 font-bold text-sm">AMEX</span>
+                </div>
+                <Lock className="w-5 h-5 text-teal-400 ml-2" />
+              </div>
+            </div>
+          </div>
+          
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
