@@ -3,14 +3,14 @@ export const categories = [
     id: 1,
     name: 'Jewelry',
     description: 'Stunning resin earrings, necklaces, and rings crafted with vibrant colors and unique designs',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240526-145800.png?v=1716699611&width=800',
+    image: 'https://charmingcreationsgifts.com/cdn/shop/collections/rn-image_picker_lib_temp_2c91b9f7-14b6-4619-9627-3cae90d36c68.jpg?v=1714670632&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/jewellery'
   },
   {
     id: 2,
     name: 'Homewares',
     description: 'Decorative bowls, coasters, and functional pieces that bring artistic flair to any room',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/20250328-090445.jpg?v=1743145686&width=800',
+    image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20241220-122234_1.png?v=1734657979&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/homewares-1'
   },
   {
