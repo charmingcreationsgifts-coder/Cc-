@@ -189,6 +189,9 @@ async def get_subscribers():
 # Contact Form Routes
 @api_router.post("/contact")
 async def submit_contact_form(data: ContactForm):
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database service unavailable")
+    
     try:
         # Create contact inquiry
         inquiry = ContactInquiry(
@@ -199,6 +202,7 @@ async def submit_contact_form(data: ContactForm):
         )
         doc = inquiry.model_dump()
         doc['created_at'] = doc['created_at'].isoformat()
+        
         await db.contact_inquiries.insert_one(doc)
         
         return {"success": True, "message": "Thank you for contacting us! We'll get back to you soon."}
