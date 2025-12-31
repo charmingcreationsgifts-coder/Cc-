@@ -36,7 +36,7 @@ except Exception as e:
     db = None
 
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="Charming Creations API", version="1.0.0")
 
 # Add startup event logging
 @app.on_event("startup")
@@ -45,6 +45,21 @@ async def startup_event():
     logger.info(f"Health check endpoint available at: /health")
     logger.info(f"Readiness check endpoint available at: /readiness")
     logger.info(f"API endpoints available at: /api/*")
+    logger.info("=== Startup Complete ===")
+
+# Root endpoint to handle probes
+@app.get("/")
+async def root():
+    """Root endpoint"""
+    return {
+        "service": "charming-creations-backend",
+        "status": "running",
+        "endpoints": {
+            "health": "/health",
+            "readiness": "/readiness",
+            "api": "/api"
+        }
+    }
 
 # Health check endpoint for Kubernetes (must be at root, not under /api)
 @app.get("/health")
@@ -55,7 +70,8 @@ async def health_check():
     """
     health_status = {
         "status": "healthy",
-        "service": "charming-creations-backend"
+        "service": "charming-creations-backend",
+        "version": "1.0.0"
     }
     
     # Optional: Check MongoDB connection (don't fail if DB is down, just report)
