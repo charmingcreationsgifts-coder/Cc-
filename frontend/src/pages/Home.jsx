@@ -81,7 +81,7 @@ const Home = () => {
         <div className="bg-gradient-to-r from-amber-600 to-teal-600 text-white py-2 px-4 relative">
           <div className="container mx-auto flex items-center justify-center">
             <Package className="w-4 h-4 mr-2" />
-            <p className="text-sm font-semibold">🎉 FREE SHIPPING on all orders over $50 AUD • Handcrafted with Love</p>
+            <p className="text-sm font-semibold">🎉 FREE SHIPPING on ALL orders • Handcrafted with Love • Worldwide Delivery</p>
             <button 
               onClick={() => setShowBanner(false)}
               className="absolute right-4 hover:opacity-70 transition-opacity"
