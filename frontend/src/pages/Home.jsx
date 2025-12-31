@@ -220,7 +220,11 @@ const Home = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-8 h-8 text-amber-600" />
+              <img 
+                src="https://customer-assets.emergentagent.com/job_be17761e-04ff-4edf-8e1f-841eccc40e55/artifacts/she6yj1e_IMG_6151.png" 
+                alt="Charming Creations Logo" 
+                className="w-12 h-12 object-contain"
+              />
               <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-600 to-teal-600 bg-clip-text text-transparent">
                 Charming Creations
               </h1>
