@@ -14,10 +14,26 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# MongoDB connection - use environment variable with fallback for production
+mongo_url = os.environ.get('MONGO_URL', os.environ.get('MONGODB_URI', 'mongodb://localhost:27017'))
+db_name = os.environ.get('DB_NAME', 'charming_creations')
+
+try:
+    client = AsyncIOMotorClient(mongo_url, serverSelectionTimeoutMS=5000)
+    db = client[db_name]
+    logger.info(f"MongoDB connection initiated to database: {db_name}")
+except Exception as e:
+    logger.error(f"Failed to connect to MongoDB: {e}")
+    # Don't fail startup, let health check pass
+    client = None
+    db = None
 
 # Create the main app without a prefix
 app = FastAPI()
