@@ -535,7 +535,7 @@ const Home = () => {
               <div className="flex flex-col items-center">
                 <Package className="w-12 h-12 text-teal-400 mb-3" />
                 <h5 className="font-semibold mb-2">Free Shipping</h5>
-                <p className="text-sm text-gray-400">Orders Over $50 AUD</p>
+                <p className="text-sm text-gray-400">On All Orders Worldwide</p>
               </div>
               <div className="flex flex-col items-center">
                 <Heart className="w-12 h-12 text-teal-400 mb-3" />
