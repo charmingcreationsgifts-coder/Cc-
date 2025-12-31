@@ -45,7 +45,39 @@ async def health_check():
     Health check endpoint for Kubernetes liveness and readiness probes.
     Returns 200 OK if the service is running.
     """
-    return {"status": "healthy", "service": "charming-creations-backend"}
+    health_status = {
+        "status": "healthy",
+        "service": "charming-creations-backend"
+    }
+    
+    # Optional: Check MongoDB connection (don't fail if DB is down, just report)
+    if client is not None:
+        try:
+            await client.admin.command('ping')
+            health_status["database"] = "connected"
+        except Exception as e:
+            logger.warning(f"MongoDB health check failed: {e}")
+            health_status["database"] = "disconnected"
+            # Still return 200 OK - service is running even if DB is temporarily down
+    else:
+        health_status["database"] = "not_configured"
+    
+    return health_status
+
+@app.get("/readiness")
+async def readiness_check():
+    """
+    Readiness check - only returns 200 if service is ready to handle requests.
+    """
+    if client is None:
+        raise HTTPException(status_code=503, detail="Database not configured")
+    
+    try:
+        await client.admin.command('ping')
+        return {"status": "ready", "service": "charming-creations-backend"}
+    except Exception as e:
+        logger.error(f"Readiness check failed: {e}")
+        raise HTTPException(status_code=503, detail="Service not ready")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
