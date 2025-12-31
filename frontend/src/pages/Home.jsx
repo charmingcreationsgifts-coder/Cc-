@@ -238,13 +238,15 @@ const Home = () => {
               <a href="#about" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">About</a>
               <a href="#featured" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Featured</a>
               <a href="#contact" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Contact</a>
-              <Button 
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md"
-                onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
+              <a 
+                href="https://charmingcreationsgifts.myshopify.com/collections/all"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md px-4 py-2 rounded-md font-medium"
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
                 Browse Collection
-              </Button>
+              </a>
             </nav>
           </div>
         </div>
