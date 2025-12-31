@@ -387,12 +387,13 @@ const Home = () => {
                     <div className="p-6">
                       <h4 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">{category.name}</h4>
                     <p className="text-gray-600 mb-4 leading-relaxed">{category.description}</p>
-                    <Button variant="ghost" className="text-teal-600 hover:text-teal-700 hover:bg-teal-50 p-0 h-auto font-semibold">
+                    <span className="text-teal-600 hover:text-teal-700 font-semibold inline-flex items-center">
                       Browse {category.name} <ChevronRight className="w-4 h-4 ml-1" />
-                    </Button>
+                    </span>
                   </div>
                 </CardContent>
               </Card>
+              </a>
             ))}
           </div>
         </div>
