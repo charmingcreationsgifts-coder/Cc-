@@ -394,14 +394,32 @@ const Home = () => {
             <p className="text-lg text-gray-600">Jewelry that completes the outfit</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
+            {featuredProducts.map((product, index) => (
               <Card 
                 key={product.id} 
-                className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-teal-300 overflow-hidden"
-                onClick={() => window.open(product.link, '_blank')}
+                className="group hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-teal-300 overflow-hidden relative"
               >
+                {/* Urgency Badges - #4 */}
+                {index < 3 && (
+                  <div className="absolute top-3 left-3 z-10">
+                    <Badge className="bg-red-500 text-white font-bold animate-pulse">
+                      🔥 Only {Math.floor(Math.random() * 4) + 2} Left!
+                    </Badge>
+                  </div>
+                )}
+                {index >= 3 && index < 5 && (
+                  <div className="absolute top-3 left-3 z-10">
+                    <Badge className="bg-amber-500 text-white font-bold">
+                      ⚡ Trending
+                    </Badge>
+                  </div>
+                )}
+                
                 <CardContent className="p-0">
-                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-white to-teal-50">
+                  <div 
+                    className="aspect-square overflow-hidden bg-gradient-to-br from-white to-teal-50 cursor-pointer"
+                    onClick={() => window.open(product.link, '_blank')}
+                  >
                     <img 
                       src={product.image} 
                       alt={product.name}
@@ -410,12 +428,21 @@ const Home = () => {
                   </div>
                   <div className="p-4">
                     <h4 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">{product.name}</h4>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xl font-bold text-amber-600">${product.price.toFixed(2)}</span>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-2xl font-bold text-amber-600">${product.price.toFixed(2)}</span>
                       {!product.inStock && (
                         <Badge variant="secondary" className="bg-gray-100 text-gray-600">Sold Out</Badge>
                       )}
                     </div>
+                    
+                    {/* Buy Now Button - #1 - Mobile Optimized */}
+                    <Button 
+                      className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold py-6 text-base shadow-lg"
+                      onClick={() => window.open(product.link, '_blank')}
+                    >
+                      <ShoppingBag className="w-5 h-5 mr-2" />
+                      Buy Now
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
