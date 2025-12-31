@@ -25,12 +25,24 @@ logger = logging.getLogger(__name__)
 mongo_url = os.environ.get('MONGO_URL', os.environ.get('MONGODB_URI', 'mongodb://localhost:27017'))
 db_name = os.environ.get('DB_NAME', 'charming_creations')
 
+client = None
+db = None
+
 try:
-    client = AsyncIOMotorClient(mongo_url, serverSelectionTimeoutMS=5000)
+    logger.info(f"Attempting MongoDB connection to: {mongo_url.split('@')[1] if '@' in mongo_url else 'localhost'}")
+    client = AsyncIOMotorClient(
+        mongo_url, 
+        serverSelectionTimeoutMS=5000,
+        connectTimeoutMS=10000,
+        socketTimeoutMS=10000,
+        retryWrites=True,
+        w='majority'
+    )
     db = client[db_name]
     logger.info(f"MongoDB connection initiated to database: {db_name}")
 except Exception as e:
     logger.error(f"Failed to connect to MongoDB: {e}")
+    logger.warning("Application will start without database connection")
     # Don't fail startup, let health check pass
     client = None
     db = None
