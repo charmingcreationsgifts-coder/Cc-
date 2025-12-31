@@ -599,13 +599,13 @@ const Home = () => {
             <div>
               <h5 className="font-semibold text-lg mb-4">Follow Us</h5>
               <div className="flex space-x-3">
-                <a href="https://www.facebook.com/charmingcreationsgifts" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                <a href="https://www.facebook.com/share/1FehrmyNW6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="https://www.instagram.com/charming_creations_gifts" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                <a href="https://www.instagram.com/charming_creations__gifts?igsh=cmgzdHcxODJ3dHlz&utm_source=qr" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="https://www.youtube.com/@charmingcreationsgifts" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors">
+                <a href="https://youtube.com/@charmingcreationsandgifts?si=Xc8AoFy2zRM1BOTf" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors">
                   <Youtube className="w-5 h-5" />
                 </a>
                 <a href="https://www.tiktok.com/@charmingcreationsgifts" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-black transition-colors">
