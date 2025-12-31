@@ -158,6 +158,9 @@ async def get_status_checks():
 # Newsletter Routes
 @api_router.post("/newsletter/subscribe")
 async def subscribe_newsletter(data: NewsletterSubscribe):
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database service unavailable")
+    
     try:
         # Check if email already exists
         existing = await db.newsletter_subscribers.find_one({"email": data.email})
@@ -168,6 +171,7 @@ async def subscribe_newsletter(data: NewsletterSubscribe):
         subscriber = NewsletterSubscriber(email=data.email)
         doc = subscriber.model_dump()
         doc['subscribed_at'] = doc['subscribed_at'].isoformat()
+        
         await db.newsletter_subscribers.insert_one(doc)
         
         return {"success": True, "message": "Thank you for subscribing!"}
