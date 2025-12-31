@@ -137,8 +137,12 @@ const Home = () => {
             {!exitEmailSubmitted ? (
               <>
                 <div className="text-center mb-6">
-                  <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Sparkles className="w-10 h-10 text-white" />
+                  <div className="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                    <img 
+                      src="https://customer-assets.emergentagent.com/job_be17761e-04ff-4edf-8e1f-841eccc40e55/artifacts/she6yj1e_IMG_6151.png" 
+                      alt="Charming Creations Logo" 
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <h3 className="text-3xl font-bold text-gray-900 mb-2">Wait! Don't Go Yet!</h3>
                   <p className="text-xl text-amber-600 font-bold mb-2">Get 15% OFF Your First Order</p>
