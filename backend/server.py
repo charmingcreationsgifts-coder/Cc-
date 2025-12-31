@@ -21,28 +21,33 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# MongoDB connection - use environment variable with fallback for production
-mongo_url = os.environ.get('MONGO_URL', os.environ.get('MONGODB_URI', 'mongodb://localhost:27017'))
+# MongoDB connection - use environment variable with fallback for Emergent managed MongoDB
+mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 db_name = os.environ.get('DB_NAME', 'charming_creations')
 
 client = None
 db = None
 
 try:
-    logger.info(f"Attempting MongoDB connection to: {mongo_url.split('@')[1] if '@' in mongo_url else 'localhost'}")
-    # Configure MongoDB client with Atlas-compatible settings
-    client = AsyncIOMotorClient(
-        mongo_url,
-        serverSelectionTimeoutMS=30000,  # Increased for Atlas
-        connectTimeoutMS=30000,
-        socketTimeoutMS=30000,
-        retryWrites=True,
-        w='majority',
-        tls=True if 'mongodb+srv' in mongo_url or 'mongodb.net' in mongo_url else False,
-        tlsAllowInvalidCertificates=False,
-        maxPoolSize=10,
-        minPoolSize=1
-    )
+    # Detect if using Atlas (external) or local (Emergent managed) MongoDB
+    is_atlas = 'mongodb+srv' in mongo_url or 'mongodb.net' in mongo_url
+    
+    logger.info(f"Connecting to {'Atlas' if is_atlas else 'local'} MongoDB...")
+    
+    # Configure MongoDB client with appropriate settings
+    client_options = {
+        'serverSelectionTimeoutMS': 10000,
+        'connectTimeoutMS': 10000,
+        'socketTimeoutMS': 10000,
+        'retryWrites': True,
+    }
+    
+    # Only add Atlas-specific settings if using Atlas
+    if is_atlas:
+        client_options['tls'] = True
+        client_options['w'] = 'majority'
+    
+    client = AsyncIOMotorClient(mongo_url, **client_options)
     db = client[db_name]
     logger.info(f"MongoDB connection initiated to database: {db_name}")
 except Exception as e:
