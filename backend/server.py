@@ -172,9 +172,25 @@ class ContactInquiry(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     status: str = "new"
 
+# Health check endpoints under /api for external access through Kubernetes ingress
+@api_router.get("/health")
+async def api_health_check():
+    """Health check endpoint accessible via /api/health for Kubernetes probes."""
+    return await _health_check()
+
+@api_router.get("/ready")
+async def api_ready_check():
+    """Readiness endpoint accessible via /api/ready for Kubernetes probes."""
+    return await _readiness_check()
+
+@api_router.get("/readiness")
+async def api_readiness_check():
+    """Alternative readiness endpoint accessible via /api/readiness."""
+    return await _readiness_check()
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
-async def root():
+async def api_root():
     return {"message": "Hello World"}
 
 @api_router.post("/status", response_model=StatusCheck)
