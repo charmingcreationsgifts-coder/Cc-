@@ -17,6 +17,8 @@ const Home = () => {
   const [subscribing, setSubscribing] = useState(false);
   const [subscribeError, setSubscribeError] = useState('');
   const [showBanner, setShowBanner] = useState(true);
+  const [showExitPopup, setShowExitPopup] = useState(false);
+  const [exitEmailSubmitted, setExitEmailSubmitted] = useState(false);
   
   const [contactForm, setContactForm] = useState({
     name: '',
@@ -27,6 +29,36 @@ const Home = () => {
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [contactError, setContactError] = useState('');
+
+  // Exit intent detection
+  React.useEffect(() => {
+    const handleMouseLeave = (e) => {
+      if (e.clientY <= 0 && !exitEmailSubmitted && !localStorage.getItem('exitPopupShown')) {
+        setShowExitPopup(true);
+        localStorage.setItem('exitPopupShown', 'true');
+      }
+    };
+
+    // For mobile - detect when user tries to go back/leave
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden' && !exitEmailSubmitted && !localStorage.getItem('exitPopupShown')) {
+        setTimeout(() => {
+          if (document.visibilityState === 'hidden') {
+            setShowExitPopup(true);
+            localStorage.setItem('exitPopupShown', 'true');
+          }
+        }, 2000);
+      }
+    };
+
+    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [exitEmailSubmitted]);
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
