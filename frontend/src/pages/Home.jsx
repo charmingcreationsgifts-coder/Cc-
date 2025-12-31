@@ -433,16 +433,18 @@ const Home = () => {
                 )}
                 
                 <CardContent className="p-0">
-                  <div 
-                    className="aspect-square overflow-hidden bg-gradient-to-br from-white to-teal-50 cursor-pointer"
-                    onClick={() => window.open(product.link, '_blank')}
+                  <a 
+                    href={product.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-square overflow-hidden bg-gradient-to-br from-white to-teal-50 cursor-pointer"
                   >
                     <img 
                       src={product.image} 
                       alt={product.name}
                       className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 p-4"
                     />
-                  </div>
+                  </a>
                   <div className="p-4">
                     <h4 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">{product.name}</h4>
                     <div className="flex items-center justify-between mb-3">
@@ -453,26 +455,30 @@ const Home = () => {
                     </div>
                     
                     {/* Buy Now Button - #1 - Mobile Optimized */}
-                    <Button 
-                      className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold py-6 text-base shadow-lg"
-                      onClick={() => window.open(product.link, '_blank')}
+                    <a 
+                      href={product.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold py-3 text-base shadow-lg rounded-md"
                     >
                       <ShoppingBag className="w-5 h-5 mr-2" />
                       Buy Now
-                    </Button>
+                    </a>
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg px-8"
-              onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
+            <a 
+              href="https://charmingcreationsgifts.myshopify.com/collections/all"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg px-8 py-3 text-lg font-medium rounded-md"
             >
               Explore All Unique Pieces
               <ChevronRight className="w-5 h-5 ml-2" />
+            </a>
             </Button>
           </div>
         </div>
