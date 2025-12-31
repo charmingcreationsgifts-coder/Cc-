@@ -178,7 +178,7 @@ const Home = () => {
                 <Button 
                   onClick={() => {
                     setShowExitPopup(false);
-                    window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank');
+                    window.open('https://gifts.charmingcreationsgifts.com/collections/all', '_blank');
                   }}
                   className="bg-gradient-to-r from-teal-500 to-teal-600 text-white"
                 >
@@ -239,7 +239,7 @@ const Home = () => {
               <a href="#featured" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Featured</a>
               <a href="#contact" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">Contact</a>
               <a 
-                href="https://charmingcreationsgifts.myshopify.com/collections/all"
+                href="https://gifts.charmingcreationsgifts.com/collections/all"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md px-4 py-2 rounded-md font-medium"
@@ -282,7 +282,7 @@ const Home = () => {
             {/* Enhanced CTAs - #3 */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a 
-                href="https://charmingcreationsgifts.myshopify.com/collections/all"
+                href="https://gifts.charmingcreationsgifts.com/collections/all"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-4 text-lg font-medium rounded-md"
@@ -291,7 +291,7 @@ const Home = () => {
                 <ChevronRight className="w-5 h-5 ml-2" />
               </a>
               <a 
-                href="https://charmingcreationsgifts.myshopify.com/collections/jewellery"
+                href="https://gifts.charmingcreationsgifts.com/collections/jewellery"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-4 text-lg font-medium rounded-md transition-all"
@@ -473,7 +473,7 @@ const Home = () => {
           </div>
           <div className="text-center mt-12">
             <a 
-              href="https://charmingcreationsgifts.myshopify.com/collections/all"
+              href="https://gifts.charmingcreationsgifts.com/collections/all"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg px-8 py-3 text-lg font-medium rounded-md"
@@ -759,10 +759,10 @@ const Home = () => {
             <div>
               <h5 className="font-semibold text-lg mb-4">Shop</h5>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/jewellery" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Jewellery</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/homewares-1" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Homewares</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/beaded-pens" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Beaded Pens</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/collections/all" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">All Products</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/collections/jewellery" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Jewellery</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/collections/homewares-1" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Homewares</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/collections/beaded-pens" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Beaded Pens</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/collections/all" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">All Products</a></li>
               </ul>
             </div>
             <div>
@@ -770,8 +770,8 @@ const Home = () => {
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#about" className="hover:text-amber-400 transition-colors">About Us</a></li>
                 <li><a href="#contact" className="hover:text-amber-400 transition-colors">Contact</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Shipping Info</a></li>
-                <li><a href="https://charmingcreationsgifts.myshopify.com/pages/refund-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Returns</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Shipping Info</a></li>
+                <li><a href="https://gifts.charmingcreationsgifts.com/pages/refund-policy" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Returns</a></li>
               </ul>
             </div>
             <div>
