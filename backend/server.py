@@ -73,13 +73,26 @@ async def root():
         }
     }
 
-# Health check endpoint for Kubernetes (must be at root, not under /api)
+# Health check endpoints - Available at both root AND /api for Kubernetes compatibility
+# Root level for internal probes, /api prefix for external access through ingress
+
 @app.get("/health")
 async def health_check():
-    """
-    Health check endpoint for Kubernetes liveness and readiness probes.
-    Returns 200 OK if the service is running.
-    """
+    """Health check endpoint for internal Kubernetes probes."""
+    return await _health_check()
+
+@app.get("/readiness")
+async def readiness_check():
+    """Readiness check for internal Kubernetes probes."""
+    return await _readiness_check()
+
+@app.get("/ready")
+async def ready_check():
+    """Alternative readiness endpoint."""
+    return await _readiness_check()
+
+async def _health_check():
+    """Shared health check logic."""
     health_status = {
         "status": "healthy",
         "service": "charming-creations-backend",
@@ -100,11 +113,8 @@ async def health_check():
     
     return health_status
 
-@app.get("/readiness")
-async def readiness_check():
-    """
-    Readiness check - only returns 200 if service is ready to handle requests.
-    """
+async def _readiness_check():
+    """Shared readiness check logic."""
     if client is None:
         raise HTTPException(status_code=503, detail="Database not configured")
     
