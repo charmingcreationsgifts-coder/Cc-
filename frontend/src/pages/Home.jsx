@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight, Send, MessageCircle } from 'lucide-react';
+import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight, Send, MessageCircle, Shield, CreditCard, Lock, Users, X } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -16,6 +16,7 @@ const Home = () => {
   const [subscribed, setSubscribed] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
   const [subscribeError, setSubscribeError] = useState('');
+  const [showBanner, setShowBanner] = useState(true);
   
   const [contactForm, setContactForm] = useState({
     name: '',
