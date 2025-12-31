@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Heart, Package, Mail, Facebook, Instagram, Twitter, ShoppingBag, Star, ChevronRight, Send, MessageCircle, Shield, CreditCard, Lock, Users, X } from 'lucide-react';
+import { Sparkles, Heart, Package, Mail, Facebook, Instagram, ShoppingBag, Star, ChevronRight, Send, MessageCircle, Shield, CreditCard, Lock, Users, X, Youtube } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
