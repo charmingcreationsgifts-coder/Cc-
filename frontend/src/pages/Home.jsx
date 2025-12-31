@@ -279,23 +279,24 @@ const Home = () => {
             </p>
             {/* Enhanced CTAs - #3 */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-6 text-lg"
-                onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
+              <a 
+                href="https://charmingcreationsgifts.myshopify.com/collections/all"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-4 text-lg font-medium rounded-md"
               >
                 Shop Handcrafted Pieces
                 <ChevronRight className="w-5 h-5 ml-2" />
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-6 text-lg"
-                onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/jewellery', '_blank')}
+              </a>
+              <a 
+                href="https://charmingcreationsgifts.myshopify.com/collections/jewellery"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-4 text-lg font-medium rounded-md transition-all"
               >
                 <Heart className="w-5 h-5 mr-2" />
                 Browse Jewellery
-              </Button>
+              </a>
             </div>
             
             {/* Trust Indicators Below CTA - #4 */}
@@ -331,24 +332,28 @@ const Home = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {productTypes.map((type) => (
-              <Card 
-                key={type.id} 
-                className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-amber-300 overflow-hidden"
-                onClick={() => window.open(type.link, '_blank')}
+              <a 
+                key={type.id}
+                href={type.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
               >
-                <CardContent className="p-0">
-                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-50 to-teal-50">
-                    <img 
-                      src={type.image} 
-                      alt={type.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-4 text-center">
-                    <h4 className="font-semibold text-gray-900 group-hover:text-amber-600 transition-colors">{type.name}</h4>
-                  </div>
-                </CardContent>
-              </Card>
+                <Card className="group cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-amber-300 overflow-hidden">
+                  <CardContent className="p-0">
+                    <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-50 to-teal-50">
+                      <img 
+                        src={type.image} 
+                        alt={type.name}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-4 text-center">
+                      <h4 className="font-semibold text-gray-900 group-hover:text-amber-600 transition-colors">{type.name}</h4>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
             ))}
           </div>
         </div>
