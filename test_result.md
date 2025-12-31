@@ -141,6 +141,18 @@ backend:
         agent: "testing"
         comment: "✅ Admin endpoints working correctly: GET /api/newsletter/subscribers returns count and subscriber list, GET /api/contact/inquiries returns count and inquiry list. Data persistence verified in MongoDB."
 
+  - task: "Health Check Endpoints for Kubernetes"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "critical"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "DEPLOYMENT FIX: Added /api/health, /api/ready, /api/readiness endpoints. These are accessible via Kubernetes ingress which routes /api/* to backend. All three endpoints tested and returning 200 OK with proper JSON responses via external URL."
+
 frontend:
   # No frontend testing performed as per instructions
 
