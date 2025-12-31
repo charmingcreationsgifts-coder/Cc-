@@ -83,6 +83,21 @@ const Home = () => {
     }
   };
 
+  const handleExitPopupSubmit = async (e) => {
+    e.preventDefault();
+    setSubscribing(true);
+    
+    try {
+      await axios.post(`${API}/newsletter/subscribe`, { email });
+      setExitEmailSubmitted(true);
+      setEmail('');
+    } catch (error) {
+      console.error('Exit popup subscription error:', error);
+    } finally {
+      setSubscribing(false);
+    }
+  };
+
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     setContactSubmitting(true);
