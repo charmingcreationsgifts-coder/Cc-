@@ -38,6 +38,14 @@ except Exception as e:
 # Create the main app without a prefix
 app = FastAPI()
 
+# Add startup event logging
+@app.on_event("startup")
+async def startup_event():
+    logger.info("=== Charming Creations Backend Starting ===")
+    logger.info(f"Health check endpoint available at: /health")
+    logger.info(f"Readiness check endpoint available at: /readiness")
+    logger.info(f"API endpoints available at: /api/*")
+
 # Health check endpoint for Kubernetes (must be at root, not under /api)
 @app.get("/health")
 async def health_check():
