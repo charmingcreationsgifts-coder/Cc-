@@ -170,6 +170,7 @@ test_plan:
     - "Newsletter Subscription API"
     - "Contact Form API"
     - "Admin Endpoints"
+    - "Health Check Endpoints for Kubernetes"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
