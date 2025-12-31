@@ -11,7 +11,8 @@ import os
 from datetime import datetime
 
 # Backend URL from frontend .env
-BACKEND_URL = "https://artshop-cro.preview.emergentagent.com/api"
+import os
+BACKEND_URL = os.environ.get("REACT_APP_BACKEND_URL", "http://localhost:8001") + "/api"
 
 class HealthAndAPITester:
     def __init__(self):
