@@ -267,7 +267,7 @@ const Home = () => {
               Handcrafted Resin Art
             </h2>
             <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
-              Discover unique jewelry, homewares & stationery inspired by nature
+              Discover unique jewellery, homewares & stationery inspired by nature
             </p>
             {/* Enhanced CTAs - #3 */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
