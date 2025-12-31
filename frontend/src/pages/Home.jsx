@@ -76,6 +76,22 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-teal-50">
+      {/* Free Shipping Banner - #1 */}
+      {showBanner && (
+        <div className="bg-gradient-to-r from-amber-600 to-teal-600 text-white py-2 px-4 relative">
+          <div className="container mx-auto flex items-center justify-center">
+            <Package className="w-4 h-4 mr-2" />
+            <p className="text-sm font-semibold">🎉 FREE SHIPPING on all orders over $50 AUD • Handcrafted with Love</p>
+            <button 
+              onClick={() => setShowBanner(false)}
+              className="absolute right-4 hover:opacity-70 transition-opacity"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+      
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-amber-200 shadow-sm">
         <div className="container mx-auto px-4 py-4">
@@ -96,7 +112,7 @@ const Home = () => {
                 onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
-                Shop Now
+                Browse Collection
               </Button>
             </nav>
           </div>
@@ -108,6 +124,18 @@ const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-amber-100/50 via-transparent to-teal-100/50"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
+            {/* Social Proof Counter - #2 */}
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <Badge className="bg-white/90 text-teal-700 hover:bg-white px-4 py-2 text-sm font-semibold border-2 border-teal-200">
+                <Users className="w-4 h-4 mr-2" />
+                Join 2,000+ Happy Customers
+              </Badge>
+              <Badge className="bg-white/90 text-amber-700 hover:bg-white px-4 py-2 text-sm font-semibold border-2 border-amber-200">
+                <Star className="w-4 h-4 mr-2 fill-amber-500 text-amber-500" />
+                4.9/5 Rating
+              </Badge>
+            </div>
+            
             <Badge className="mb-6 bg-amber-100 text-amber-800 hover:bg-amber-200 px-4 py-2 text-sm font-semibold">
               <Sparkles className="w-4 h-4 mr-2" />
               Handcrafted with Love
@@ -118,19 +146,41 @@ const Home = () => {
             <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
               Discover unique jewelry, homewares & stationery inspired by nature
             </p>
+            {/* Enhanced CTAs - #3 */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button 
                 size="lg" 
                 className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all px-8 py-6 text-lg"
                 onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
               >
-                Explore Collection
+                Shop Handcrafted Pieces
                 <ChevronRight className="w-5 h-5 ml-2" />
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-6 text-lg">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-2 border-teal-500 text-teal-700 hover:bg-teal-50 px-8 py-6 text-lg"
+                onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/jewellery', '_blank')}
+              >
                 <Heart className="w-5 h-5 mr-2" />
-                View Favorites
+                Browse Jewelry
               </Button>
+            </div>
+            
+            {/* Trust Indicators Below CTA - #4 */}
+            <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-teal-600" />
+                <span>30-Day Returns</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Lock className="w-5 h-5 text-teal-600" />
+                <span>Secure Checkout</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Package className="w-5 h-5 text-teal-600" />
+                <span>Free Shipping $50+</span>
+              </div>
             </div>
           </div>
         </div>
