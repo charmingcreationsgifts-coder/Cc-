@@ -30,13 +30,18 @@ db = None
 
 try:
     logger.info(f"Attempting MongoDB connection to: {mongo_url.split('@')[1] if '@' in mongo_url else 'localhost'}")
+    # Configure MongoDB client with Atlas-compatible settings
     client = AsyncIOMotorClient(
-        mongo_url, 
-        serverSelectionTimeoutMS=5000,
-        connectTimeoutMS=10000,
-        socketTimeoutMS=10000,
+        mongo_url,
+        serverSelectionTimeoutMS=30000,  # Increased for Atlas
+        connectTimeoutMS=30000,
+        socketTimeoutMS=30000,
         retryWrites=True,
-        w='majority'
+        w='majority',
+        tls=True if 'mongodb+srv' in mongo_url or 'mongodb.net' in mongo_url else False,
+        tlsAllowInvalidCertificates=False,
+        maxPoolSize=10,
+        minPoolSize=1
     )
     db = client[db_name]
     logger.info(f"MongoDB connection initiated to database: {db_name}")
