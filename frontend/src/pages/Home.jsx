@@ -368,21 +368,24 @@ const Home = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {categories.map((category) => (
-              <Card 
-                key={category.id} 
-                className="group cursor-pointer hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden bg-white"
-                onClick={() => window.open(category.link, '_blank')}
+              <a 
+                key={category.id}
+                href={category.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
               >
-                <CardContent className="p-0">
-                  <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-100 to-teal-100">
-                    <img 
-                      src={category.image} 
-                      alt={category.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h4 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">{category.name}</h4>
+                <Card className="group cursor-pointer hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden bg-white">
+                  <CardContent className="p-0">
+                    <div className="aspect-square overflow-hidden bg-gradient-to-br from-amber-100 to-teal-100">
+                      <img 
+                        src={category.image} 
+                        alt={category.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <h4 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">{category.name}</h4>
                     <p className="text-gray-600 mb-4 leading-relaxed">{category.description}</p>
                     <Button variant="ghost" className="text-teal-600 hover:text-teal-700 hover:bg-teal-50 p-0 h-auto font-semibold">
                       Browse {category.name} <ChevronRight className="w-4 h-4 ml-1" />
