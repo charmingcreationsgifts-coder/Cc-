@@ -1,7 +1,7 @@
 export const categories = [
   {
     id: 1,
-    name: 'Jewelry',
+    name: 'Jewellery',
     description: 'Stunning resin earrings, necklaces, and rings crafted with vibrant colors and unique designs',
     image: 'https://charmingcreationsgifts.com/cdn/shop/collections/rn-image_picker_lib_temp_2c91b9f7-14b6-4619-9627-3cae90d36c68.jpg?v=1714670632&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/jewellery'
