@@ -304,7 +304,7 @@ const Home = () => {
               className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white shadow-lg px-8"
               onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/all', '_blank')}
             >
-              View All Products
+              Explore All Unique Pieces
               <ChevronRight className="w-5 h-5 ml-2" />
             </Button>
           </div>
