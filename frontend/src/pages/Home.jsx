@@ -286,7 +286,7 @@ const Home = () => {
                 onClick={() => window.open('https://charmingcreationsgifts.myshopify.com/collections/jewellery', '_blank')}
               >
                 <Heart className="w-5 h-5 mr-2" />
-                Browse Jewelry
+                Browse Jewellery
               </Button>
             </div>
             
