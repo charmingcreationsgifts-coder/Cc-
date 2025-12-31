@@ -162,3 +162,5 @@ test_plan:
 agent_communication:
   - agent: "testing"
     message: "Backend API testing completed successfully. All 9 test cases passed (100% success rate). Newsletter subscription, contact form, and admin endpoints are fully functional. Data persistence verified in MongoDB. Minor code organization issue: logger used before definition but doesn't affect functionality. APIs handle edge cases well including invalid emails, missing fields, and large messages."
+  - agent: "main"
+    message: "DEPLOYMENT FIX: Added health endpoints under /api prefix (/api/health, /api/ready, /api/readiness) to fix production deployment crash loop. Root cause was Kubernetes ingress routing /health to frontend instead of backend. All endpoints now working via external URL. Need to verify all endpoints work correctly before deployment."
