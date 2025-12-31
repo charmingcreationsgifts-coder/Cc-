@@ -729,7 +729,11 @@ const Home = () => {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <Sparkles className="w-6 h-6 text-amber-400" />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_be17761e-04ff-4edf-8e1f-841eccc40e55/artifacts/she6yj1e_IMG_6151.png" 
+                  alt="Charming Creations Logo" 
+                  className="w-10 h-10 object-contain"
+                />
                 <h4 className="text-xl font-bold">Charming Creations</h4>
               </div>
               <p className="text-gray-400 leading-relaxed">
