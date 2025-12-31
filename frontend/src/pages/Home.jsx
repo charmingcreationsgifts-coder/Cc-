@@ -391,7 +391,7 @@ const Home = () => {
               Best Sellers
             </Badge>
             <h3 className="text-4xl font-bold text-gray-900 mb-4">Featured Earrings</h3>
-            <p className="text-lg text-gray-600">Jewelry that completes the outfit</p>
+            <p className="text-lg text-gray-600">Jewellery that completes the outfit</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProducts.map((product, index) => (
