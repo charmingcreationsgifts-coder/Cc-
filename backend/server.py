@@ -219,8 +219,15 @@ async def subscribe_newsletter(data: NewsletterSubscribe):
 
 @api_router.get("/newsletter/subscribers")
 async def get_subscribers():
-    subscribers = await db.newsletter_subscribers.find({"status": "active"}, {"_id": 0}).to_list(1000)
-    return {"count": len(subscribers), "subscribers": subscribers}
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database service unavailable")
+    
+    try:
+        subscribers = await db.newsletter_subscribers.find({"status": "active"}, {"_id": 0}).to_list(1000)
+        return {"count": len(subscribers), "subscribers": subscribers}
+    except Exception as e:
+        logger.error(f"Error fetching subscribers: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch subscribers")
 
 # Contact Form Routes
 @api_router.post("/contact")
@@ -248,8 +255,15 @@ async def submit_contact_form(data: ContactForm):
 
 @api_router.get("/contact/inquiries")
 async def get_inquiries():
-    inquiries = await db.contact_inquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
-    return {"count": len(inquiries), "inquiries": inquiries}
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database service unavailable")
+    
+    try:
+        inquiries = await db.contact_inquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
+        return {"count": len(inquiries), "inquiries": inquiries}
+    except Exception as e:
+        logger.error(f"Error fetching inquiries: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch inquiries")
 
 # Include the router in the main app
 app.include_router(api_router)
