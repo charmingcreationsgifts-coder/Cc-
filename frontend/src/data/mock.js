@@ -3,21 +3,21 @@ export const categories = [
     id: 1,
     name: 'Jewellery',
     description: 'Stunning resin earrings, necklaces, and rings crafted with vibrant colors and unique designs',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/Photoroom-20240526-145800.png?v=1716699611&width=800',
+    image: 'https://charmingcreationsgifts.myshopify.com/cdn/shop/files/Photoroom-20240526-145800.png?v=1716699611&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/jewellery'
   },
   {
     id: 2,
     name: 'Homewares',
     description: 'Decorative bowls, coasters, and functional pieces that bring artistic flair to any room',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/20250328-090445.jpg?v=1743145686&width=800',
+    image: 'https://charmingcreationsgifts.myshopify.com/cdn/shop/files/20250328-090445.jpg?v=1743145686&width=800',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/homewares-1'
   },
   {
     id: 3,
     name: 'Beaded Pens',
     description: 'Beautifully crafted beaded pens that add elegance and charm to your writing',
-    image: 'https://charmingcreationsgifts.com/cdn/shop/files/8f1dd270-25d9-4237-84c2-ab2742851f0e.png?v=1762516069&width=533',
+    image: 'https://charmingcreationsgifts.myshopify.com/cdn/shop/files/8f1dd270-25d9-4237-84c2-ab2742851f0e.png?v=1762516069&width=533',
     link: 'https://charmingcreationsgifts.myshopify.com/collections/beaded-pens'
   }
 ];
